@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Adjacent · Research Connection Engine</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./adjacent.css" />
+  </head>
+  <body>
+    <!-- ============ TOP BAR ============ -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-name">Adjacent</span>
+          <span class="brand-sub">Research Connection Engine</span>
+        </span>
+      </div>
+
+      <nav class="nav" aria-label="Primary">
+        <button class="nav-link active" data-screen="matches" type="button"><span class="idx">01</span><span class="lbl">Matches</span></button>
+        <button class="nav-link" data-screen="you" type="button"><span class="idx">02</span><span class="lbl">You</span></button>
+        <button class="nav-link" data-screen="map" type="button"><span class="idx">03</span><span class="lbl">Map</span></button>
+        <button class="nav-link" data-screen="search" type="button"><span class="idx">04</span><span class="lbl">Search</span></button>
+        <button class="nav-link" data-screen="meeting" type="button"><span class="idx">05</span><span class="lbl">Meetings</span></button>
+        <button class="nav-link" data-screen="teams" type="button"><span class="idx">06</span><span class="lbl">Teams</span></button>
+        <button class="nav-link" data-screen="validation" type="button"><span class="idx">07</span><span class="lbl">Validation</span></button>
+      </nav>
+
+      <div class="topbar-right">
+        <div class="viewing-as">
+          <span class="lbl">Viewing as</span>
+          <div class="select-wrap">
+            <select id="activeResearcher" class="field-select"></select>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <!-- ============ 01 · MATCHES ============ -->
+      <section class="screen active" id="screen-matches" data-screen-label="Matches" aria-label="Matches">
+        <div class="match-header">
+          <div>
+            <div class="screen-eyebrow"><span class="ln"></span><span>Matches for</span></div>
+            <h1 class="who-name" id="matchWhoName">—</h1>
+            <div class="fingerprint" id="matchFingerprint"></div>
+          </div>
+          <div class="match-stat">
+            <div class="big" id="matchCount">0</div>
+            <div class="cap" id="matchCountCap">collaborators surfaced</div>
+          </div>
+        </div>
+
+        <article class="hero" id="heroMatch" aria-live="polite"></article>
+
+        <div class="feed-head">
+          <h2>More people you should talk to</h2>
+          <div class="sort-control">
+            <span class="mono">Sort</span>
+            <div class="select-wrap">
+              <select id="collabSort" class="field-select">
+                <option value="score">Best overall</option>
+                <option value="distance">Most surprising</option>
+                <option value="similarity">Closest overlap</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="feed" id="matchFeed"></div>
+      </section>
+
+      <!-- ============ 02 · YOU ============ -->
+      <section class="screen" id="screen-you" data-screen-label="You" aria-label="Your profile">
+        <div class="screen-head">
+          <div class="screen-eyebrow"><span class="ln"></span><span>Screen 02 · Profile</span></div>
+          <h1 class="screen-title">Your conceptual fingerprint</h1>
+          <p class="screen-lede">Adjacent reads a researcher's own words — abstracts, grant aims, a lab description — and distills the canonical concepts and methods that define how they think. That fingerprint is what gets matched.</p>
+        </div>
+
+        <div class="you-layout">
+          <article class="panel">
+            <div class="id-card">
+              <span class="id-orb" aria-hidden="true"></span>
+              <div>
+                <div class="nm" id="profileTitle">No profile selected</div>
+                <div class="df" id="profileDisc">Choose a researcher or paste a profile</div>
+              </div>
+            </div>
+
+            <div class="fp-stats">
+              <div class="fp-stat"><div class="n" id="profileConceptCount">0</div><div class="c">Concepts</div></div>
+              <div class="fp-stat"><div class="n" id="profileMethodCount">0</div><div class="c">Methods</div></div>
+              <div class="fp-stat"><div class="n" id="profileMatchCount">0</div><div class="c">Matches</div></div>
+            </div>
+
+            <div class="summary-text muted" id="profileSummary">Choose a dataset researcher or paste a profile to begin.</div>
+
+            <div class="fp-section" style="margin-top:22px">
+              <h4>Core concepts</h4>
+              <div class="tags" id="conceptTags"></div>
+            </div>
+            <div class="fp-section">
+              <h4>Methods</h4>
+              <div class="tags" id="methodTags"></div>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <div class="panel-eyebrow">Profile source</div>
+                <h3>Build a fingerprint</h3>
+              </div>
+              <input id="profileFiles" class="file-input" type="file" multiple accept=".txt,.md,.csv,.pdf,.doc,.docx" />
+              <label class="icon-button" for="profileFiles" title="Attach text files" aria-label="Attach text files">+</label>
+            </div>
+
+            <p class="dataset-status" id="datasetStatus">Loading profile data…</p>
+
+            <label class="field">
+              <span>Name</span>
+              <input id="profileName" class="input" type="text" placeholder="Dr. Maya Chen" />
+            </label>
+            <label class="field">
+              <span>Discipline or department</span>
+              <input id="profileDiscipline" class="input" type="text" placeholder="Neuroscience, distributed systems, public health…" />
+            </label>
+            <label class="field">
+              <span>CV · abstracts · grant aims · lab description</span>
+              <textarea id="profileText" class="input tall" placeholder="Paste researcher text here. TXT, MD, and CSV uploads are extracted locally."></textarea>
+            </label>
+            <div id="fileList" class="file-list" aria-live="polite"></div>
+            <div class="button-row">
+              <button id="analyzeProfile" class="btn solid" type="button">Analyze profile</button>
+              <button id="loadDemo" class="btn sm" type="button">Load demo</button>
+              <button id="clearProfile" class="btn ghost" type="button">Clear</button>
+              <button id="exportBrief" class="btn ghost" type="button" style="margin-left:auto">Copy brief</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ 03 · MAP ============ -->
+      <section class="screen" id="screen-map" data-screen-label="Knowledge Map" aria-label="Knowledge map">
+        <div class="screen-head">
+          <div class="screen-head-row">
+            <div>
+              <div class="screen-eyebrow"><span class="ln"></span><span>Screen 03 · Knowledge Map</span></div>
+              <h1 class="screen-title">How the ideas connect</h1>
+              <p class="screen-lede">Concepts are nodes; a line means two ideas share researchers or sit next to each other in meaning. Bright nodes are shared across the institute. Click any node to trace it.</p>
+            </div>
+            <label class="field" style="margin-bottom:0;min-width:220px">
+              <span>Graph focus</span>
+              <div class="select-wrap"><select id="graphFocus" class="field-select" style="width:100%"></select></div>
+            </label>
+          </div>
+        </div>
+
+        <div class="map-layout">
+          <article class="graph-panel">
+            <canvas id="conceptCanvas" width="900" height="600" aria-label="Interactive concept graph"></canvas>
+            <span class="graph-hint">Click a node to inspect · drag focus from the selector</span>
+          </article>
+          <article class="panel concept-panel">
+            <div class="panel-eyebrow">Selected concept</div>
+            <h3 id="selectedConcept">Select a node</h3>
+            <div id="conceptDetail" class="summary-text muted">Click any graph node to inspect linked researchers, relationship types, and supporting concepts.</div>
+            <div id="conceptResearchers" class="mini-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ 04 · SEARCH ============ -->
+      <section class="screen" id="screen-search" data-screen-label="Concept Search" aria-label="Concept search">
+        <div class="screen-head">
+          <div class="screen-eyebrow"><span class="ln"></span><span>Screen 04 · Concept Search</span></div>
+          <h1 class="screen-title">Search by idea, not keyword</h1>
+          <p class="screen-lede">Describe a problem in your own rough language. Adjacent expands it into conceptual neighbors and ranks the researchers circling the same idea.</p>
+        </div>
+
+        <div class="search-panel">
+          <label class="search-box">
+            <span>Search idea</span>
+            <input id="conceptQuery" type="search" value="state transitions under uncertainty" />
+          </label>
+          <div class="search-row">
+            <button id="runSearch" class="btn solid" type="button">Search concepts</button>
+            <span class="example-label">Try</span>
+            <button class="example-query" data-query="fault tolerant network optimization" type="button">Fault tolerant networks</button>
+            <button class="example-query" data-query="resource allocation under noisy constraints" type="button">Resource allocation</button>
+            <button class="example-query" data-query="adaptation and feedback in complex systems" type="button">Adaptation feedback</button>
+          </div>
+        </div>
+
+        <section id="searchResults" class="result-grid" aria-live="polite"></section>
+      </section>
+
+      <!-- ============ 05 · MEETINGS ============ -->
+      <section class="screen" id="screen-meeting" data-screen-label="Meeting Assistant" aria-label="Meeting assistant">
+        <div class="screen-head">
+          <div class="screen-eyebrow"><span class="ln"></span><span>Screen 05 · Meeting Assistant</span></div>
+          <h1 class="screen-title">Translate the first conversation</h1>
+          <p class="screen-lede">Paste a transcript or agenda. Adjacent scans for known synonym groups where different fields may use different words for the same idea, then offers facilitation prompts and next actions. This is a keyword heuristic, not transcript understanding — treat it as a conversation starter.</p>
+        </div>
+
+        <div class="meeting-layout">
+          <article class="panel">
+            <label class="field tight-top">
+              <span>Meeting transcript or notes</span>
+              <textarea id="meetingTranscript" class="input tall"></textarea>
+            </label>
+            <div class="button-row">
+              <button id="analyzeMeeting" class="btn solid" type="button">Analyze meeting</button>
+              <button id="loadMeetingDemo" class="btn sm" type="button">Load example</button>
+            </div>
+          </article>
+
+          <div style="display:flex;flex-direction:column;gap:22px">
+            <article class="panel">
+              <div class="panel-eyebrow">Terminology</div>
+              <h3>Possible terminology overlaps</h3>
+              <div id="barrierReport" class="mini-list"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-eyebrow">Facilitator</div>
+              <h3>Prompts &amp; actions</h3>
+              <div id="meetingOutput" class="mini-list"></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 06 · TEAMS ============ -->
+      <section class="screen" id="screen-teams" data-screen-label="Team Collaborations" aria-label="Team collaboration generator">
+        <div class="screen-head">
+          <div class="screen-head-row">
+            <div>
+              <div class="screen-eyebrow"><span class="ln"></span><span>Screen 06 · Interdisciplinary Teams</span></div>
+              <h1 class="screen-title">Generate collaboration concepts</h1>
+              <p class="screen-lede">Select two or more researchers. Adjacent turns their combined fingerprints into fundable project angles, bridge concepts, and first-conversation prompts.</p>
+            </div>
+            <div class="team-actions">
+              <button id="selectVisibleTeam" class="btn sm" type="button">Select top matches</button>
+              <button id="clearTeam" class="btn ghost sm" type="button">Clear</button>
+              <button id="copyTeamBrief" class="btn ghost sm" type="button">Copy brief</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="team-layout">
+          <article class="panel">
+            <div class="panel-head compact">
+              <div>
+                <div class="panel-eyebrow">Researcher set</div>
+                <h3><span id="teamSelectedCount">0</span> selected</h3>
+              </div>
+              <button id="generateTeamIdeas" class="btn solid sm" type="button">Generate</button>
+            </div>
+            <div id="teamSelector" class="team-selector" aria-label="Select researchers"></div>
+          </article>
+
+          <section id="teamIdeas" class="team-ideas" aria-live="polite">
+            <article class="result-card">
+              <h3>Select 2+ researchers</h3>
+              <p class="rel muted">Choose a pair or a small group to generate interdisciplinary collaboration concepts.</p>
+            </article>
+          </section>
+        </div>
+      </section>
+
+      <!-- ============ 07 · VALIDATION ============ -->
+      <section class="screen" id="screen-validation" data-screen-label="Validation Loop" aria-label="Validation loop">
+        <div class="screen-head">
+          <div class="screen-head-row">
+            <div>
+              <div class="screen-eyebrow"><span class="ln"></span><span>Screen 07 · Validation Loop</span></div>
+              <h1 class="screen-title">Prove the match is worth a researcher’s time</h1>
+              <p class="screen-lede">Review recommendations against explicit usefulness criteria, capture rejection reasons, and export labels for offline evaluation before changing the scorer.</p>
+            </div>
+            <div class="team-actions">
+              <button id="buildValidationQueue" class="btn solid sm" type="button">Build queue</button>
+              <button id="exportFeedback" class="btn ghost sm" type="button">Export labels</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="validation-layout">
+          <article class="panel">
+            <div class="panel-eyebrow">Feedback summary</div>
+            <h3>Current label set</h3>
+            <div class="validation-metrics">
+              <div><span id="feedbackTotal">0</span><small>Total</small></div>
+              <div><span id="feedbackYes">0</span><small>Yes</small></div>
+              <div><span id="feedbackMaybe">0</span><small>Maybe</small></div>
+              <div><span id="feedbackNo">0</span><small>No</small></div>
+            </div>
+            <p id="feedbackSummary" class="summary-text muted">No structured match feedback has been captured yet.</p>
+            <label class="field">
+              <span>Import labels JSON</span>
+              <input id="importFeedbackFile" class="input" type="file" accept=".json,.jsonl,application/json" />
+            </label>
+          </article>
+
+          <section>
+            <div class="feed-head" style="margin-top:0">
+              <h2>Review queue</h2>
+              <span id="validationQueueStatus" class="validation-pill">Not built</span>
+            </div>
+            <div id="validationQueue" class="validation-feed"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="./matching-engine.js?v=20260604-bridge-scoring"></script>
+    <script src="./adjacent-core.js?v=20260604-bridge-scoring"></script>
+    <script src="./adjacent-ui.js?v=20260604-bridge-scoring"></script>
+  </body>
+</html>

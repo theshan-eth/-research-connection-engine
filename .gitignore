@@ -1,0 +1,10 @@
+.DS_Store
+.env
+.env.*
+node_modules/
+data/researcher-profiles.json
+data/*researcher*.json
+data/semantic-scholar*.json
+data/*smoke*.json
+docs/
+tools/
